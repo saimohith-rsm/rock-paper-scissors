@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rock • Paper • Scissors — Sai Mohith</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Meta -->
+  <meta name="description" content="Rock Paper Scissors — Mini project by Sai Mohith, 2nd Year CSE, Vignan's University" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="title">
+        <h1 class="game-title">Rock • Paper • Scissors</h1>
+        <p class="subtitle">A clean, modern mini-game by <strong>Sai Mohith</strong></p>
+      </div>
+
+      <div class="controls">
+        <div class="scoreboard" aria-live="polite">
+          <div class="score-item">
+            <small>Round</small>
+            <div id="round">1</div>
+          </div>
+          <div class="divider"></div>
+          <div class="score-item">
+            <small>You</small>
+            <div id="player-score">0</div>
+          </div>
+          <div class="score-item">
+            <small>Computer</small>
+            <div id="computer-score">0</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <label class="mode-toggle" title="Toggle dark / light">
+            <input type="checkbox" id="themeToggle" />
+            <span class="toggle-track"></span>
+          </label>
+
+          <button class="restart-btn" id="restartBtn" title="Restart game" aria-label="Restart game">
+            <!-- simple inline SVG restart -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M21 12a9 9 0 10-2.56 6.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M21 3v6h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main game area -->
+    <main class="game-area">
+      <section class="choices-area">
+        <div class="countdown" id="countdown" aria-hidden="true"></div>
+
+        <div class="choices" role="list" aria-label="Game choices">
+          <!-- Mobile-first: stacked buttons -->
+          <button class="choice" data-choice="rock" id="btn-rock" aria-label="Choose Rock">
+            <img src="assets/images/rock.png" alt="" class="choice-img" />
+            <span class="choice-label">Rock</span>
+          </button>
+
+          <button class="choice" data-choice="paper" id="btn-paper" aria-label="Choose Paper">
+            <img src="assets/images/paper.png" alt="" class="choice-img" />
+            <span class="choice-label">Paper</span>
+          </button>
+
+          <button class="choice" data-choice="scissors" id="btn-scissors" aria-label="Choose Scissors">
+            <img src="assets/images/scissors.png" alt="" class="choice-img" />
+            <span class="choice-label">Scissors</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="result-area" aria-live="polite">
+        <div class="result-card glass">
+          <div class="result-text" id="resultText">Make your move</div>
+          <div class="match-visual">
+            <div class="player-box">
+              <div class="label">You</div>
+              <div class="choice-preview" id="playerPreview">—</div>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="computer-box">
+              <div class="label">Computer</div>
+              <div class="choice-preview" id="computerPreview">—</div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="btn secondary">Play Next</button>
+          </div>
+        </div>
+
+        <!-- Leaderboard summary -->
+        <aside class="leaderboard glass" id="leaderboard">
+          <h3>Leaderboard</h3>
+          <ul>
+            <li>Wins: <span id="wins">0</span></li>
+            <li>Losses: <span id="losses">0</span></li>
+            <li>Draws: <span id="draws">0</span></li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Developed by <strong>Sai Mohith</strong> | 2nd Year CSE | Vignan's University</p>
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

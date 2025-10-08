@@ -1,0 +1,266 @@
+/* ==============================
+   Rock Paper Scissors — style.css
+   Author: Sai Mohith
+   Design: Glassmorphism + Neon glow
+   ============================== */
+
+/* --------- Root & Theme Colors --------- */
+:root{
+  --bg: #071029;
+  --panel: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.06);
+  --accent-1: #00b4d8; /* cyan */
+  --accent-2: #0077b6; /* deep blue */
+  --accent-3: #90e0ef; /* light cyan */
+  --accent-4: #3a0ca3; /* electric violet */
+  --text: #eaf6ff;
+  --muted: #b7c9d9;
+  --win: #10b981; /* green */
+  --lose: #ef4444; /* red */
+  --draw: #facc15; /* yellow */
+  --glass-border: rgba(255,255,255,0.08);
+  --shadow-neon: 0 10px 30px rgba(58,12,163,0.12);
+  --glass-blur: 10px;
+  --radius: 14px;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Dark / Light toggle class */
+:root[data-theme="light"]{
+  --bg: linear-gradient(180deg,#e8f6ff,#f7fbff);
+  --panel: rgba(10,20,30,0.04);
+  --text: #061022;
+  --muted: #34495e;
+  --glass-border: rgba(0,0,0,0.06);
+}
+
+/* --------- Global resets --------- */
+*{box-sizing: border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1200px 500px at 10% 10%, rgba(0,180,216,0.08), transparent),
+              radial-gradient(1000px 400px at 90% 90%, rgba(58,12,163,0.06), transparent),
+              var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+}
+
+/* --------- App container --------- */
+.app{
+  width:100%;
+  max-width:1100px;
+  margin: 12px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* --------- Topbar --------- */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass-border);
+  box-shadow: var(--shadow-neon);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.title .game-title{
+  margin:0;
+  font-weight:700;
+  letter-spacing:0.6px;
+  font-size:1.125rem;
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeInTitle 900ms ease both;
+}
+@keyframes fadeInTitle{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+
+.subtitle{margin:2px 0 0;font-size:0.8rem;color:var(--muted)}
+
+/* scoreboard */
+.scoreboard{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background: transparent;
+}
+.score-item{ text-align:center; min-width:54px; }
+.score-item small{ display:block; font-size:0.7rem; color:var(--muted); }
+.score-item div{ font-weight:700; font-size:1.05rem; margin-top:4px; }
+
+/* actions */
+.actions{ display:flex; gap:10px; align-items:center; }
+.mode-toggle{ display:inline-block; cursor:pointer; position:relative; }
+.mode-toggle input{ display:none; }
+.toggle-track{
+  width:44px;height:24px;border-radius:999px;border:1px solid var(--glass-border);
+  display:inline-block; position:relative; background:linear-gradient(90deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.toggle-track::after{
+  content:''; width:18px;height:18px;border-radius:50%; display:block;
+  position:absolute; top:2.5px; left:2.5px; background:var(--accent-3); transition:all 220ms ease;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+.mode-toggle input:checked + .toggle-track::after{ transform:translateX(20px); background:var(--accent-4); }
+
+/* restart button */
+.restart-btn{
+  border:1px solid var(--glass-border);
+  background:transparent; padding:8px 10px; border-radius:10px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px; color:var(--text);
+  transition:transform 160ms ease, box-shadow 200ms ease, background 200ms;
+}
+.restart-btn:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,180,216,0.08);}
+
+/* --------- Main game area --------- */
+.game-area{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:18px;
+}
+
+/* choices area */
+.choices-area{ display:flex; flex-direction:column; gap:14px; align-items:stretch; }
+
+.countdown{
+  text-align:center; font-size:1.1rem; font-weight:600; color:var(--muted); min-height:24px;
+  transition:opacity 220ms ease;
+}
+
+/* choices list - mobile stacked */
+.choices{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* single choice button */
+.choice{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid var(--glass-border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  cursor:pointer;
+  transition:transform 160ms ease, box-shadow 240ms ease, border-color 220ms;
+  box-shadow: 0 6px 22px rgba(4,12,32,0.35);
+}
+.choice:active{ transform:scale(.985); }
+.choice:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,180,216,0.06); border-color:rgba(0,180,216,0.18); }
+
+/* image inside choice */
+.choice-img{ width:56px;height:56px; object-fit:contain; filter: drop-shadow(0 8px 18px rgba(10,20,40,0.25)); }
+.choice-label{ font-weight:600; font-size:1.02rem; color:var(--text) }
+
+/* result area */
+.result-area{ display:flex; flex-direction:column; gap:12px; }
+
+.result-card{
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--glass-border);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:stretch;
+}
+
+/* visual match */
+.match-visual{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+}
+.player-box,.computer-box{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.label{ font-size:0.8rem; color:var(--muted); }
+.choice-preview{
+  min-width:96px; min-height:72px; display:flex; align-items:center; justify-content:center;
+  border-radius:10px; border:1px dashed rgba(255,255,255,0.03);
+  font-weight:700; color:var(--muted); font-size:1.1rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+
+/* VS */
+.vs{ width:40px; text-align:center; font-weight:800; color:var(--muted) }
+
+/* result text */
+.result-text{
+  text-align:center;
+  font-weight:700;
+  font-size:1.05rem;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition:all 220ms ease;
+}
+
+/* colored result states */
+.result-win{ color:var(--win); text-shadow:0 6px 30px rgba(16,185,129,0.07); }
+.result-lose{ color:var(--lose); text-shadow:0 6px 30px rgba(239,68,68,0.07); }
+.result-draw{ color:var(--draw); text-shadow:0 6px 30px rgba(250,204,21,0.07); }
+
+/* buttons */
+.btn{ padding:10px 14px; border-radius:8px; cursor:pointer; border:1px solid var(--glass-border); background:transparent; font-weight:600; }
+.btn.secondary{ align-self:center; }
+
+/* leaderboard */
+.leaderboard{ padding:12px; border-radius:12px; width:100%; max-width:280px; align-self:flex-end; }
+.leaderboard h3{ margin:0 0 8px 0; font-size:0.95rem; color:var(--muted); }
+.leaderboard ul{ list-style:none; padding:0; margin:0; display:flex; gap:10px; justify-content:space-between; }
+.leaderboard li{ font-weight:700; }
+
+/* toast */
+.toast{
+  position:fixed; right:18px; bottom:18px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  padding:10px 14px; border-radius:10px; border:1px solid var(--glass-border); color:var(--text);
+  opacity:0; transform:translateY(12px); transition:all 260ms ease; pointer-events:none;
+}
+
+/* footer */
+.footer{ text-align:center; color:var(--muted); padding:8px 4px; font-size:0.85rem }
+
+/* --------- Responsive layout: Tablet & Desktop --------- */
+@media(min-width:720px){
+  .game-area{ grid-template-columns: 1fr 400px; align-items:start; }
+  .choices{ flex-direction:row; justify-content:space-between; }
+  .choice{ flex-direction:column; align-items:center; padding:18px; min-width:0; width:30%; }
+  .choice-img{ width:84px;height:84px; }
+  .leaderboard{ position:sticky; top:20px; align-self:start; }
+}
+
+@media(min-width:1000px){
+  .app{ max-width:1200px; }
+}
+
+/* small accessibility improvements */
+.choice:focus{ outline:2px solid rgba(0,180,216,0.12); outline-offset:3px; }
+
+/* subtle animations for result states */
+@keyframes popIn {
+  from{ transform:scale(.98); opacity:0 }
+  to{ transform:none; opacity:1 }
+}
+.result-card{ animation: popIn 280ms ease both; }
